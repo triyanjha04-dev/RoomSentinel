@@ -58,5 +58,20 @@ class ROIManager:
             (0, 255, 0),
             2
         )
+    def contains_point(self, point):
+
+        if self.coordinates is None:
+            raise ValueError("ROI has not been selected")
+
+        x, y, w, h = self.coordinates
+
+        px, py = point
+
+        return (
+            x <= px < x + w and
+            y <= py < y + h
+        )
+
+           
 
         return frame
